@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>درع PDPL — أداة تقييم الجاهزية | PDPL Shield</title>
+<meta name="description" content="أداة تقييم جاهزية لحماية البيانات الشخصية — قانون 151 لسنة 2020 ولائحته التنفيذية. أداة إرشادية وليست شهادة امتثال.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1 id="appTitle">درع PDPL</h1>
+    <div class="tag" id="appTag"></div>
+  </div>
+  <div class="spacer"></div>
+  <div class="chip" id="scoreChip"></div>
+  <button id="langBtn" type="button" aria-label="تغيير اللغة / switch language">EN</button>
+</header>
+
+<div class="disclaimer-bar" id="disclaimerBar"></div>
+<nav id="nav" aria-label="التنقل"></nav>
+
+<main>
+  <div id="view"></div>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ترتيب التحميل مهم: البيانات أولًا، ثم المنطق، ثم الواجهة -->
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/questions.js"></script>
+<script src="assets/js/scoring.js"></script>
+<script src="assets/js/xlsx.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/log.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

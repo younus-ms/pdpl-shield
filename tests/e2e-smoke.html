@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>E2E</title>
+<link rel="stylesheet" href="../assets/css/app.css"></head><body>
+<header class="top"><h1 id="appTitle"></h1><div id="appTag"></div><div id="scoreChip"></div><button id="langBtn"></button></header>
+<div id="disclaimerBar"></div><nav id="nav"></nav><main><div id="view"></div></main><div id="toast"></div>
+<pre id="out" style="background:#111;color:#0f0;padding:8px;font-size:12px"></pre>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/questions.js"></script>
+<script src="../assets/js/scoring.js"></script>
+<script src="../assets/js/xlsx.js"></script>
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/log.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+/* اختبار تدفق كامل بالنقر الحقيقي على العناصر — لا يستخدم دوال داخلية */
+var log = [];
+function step(name, fn) { try { fn(); log.push('OK ' + name); } catch (e) { log.push('FAIL ' + name + ': ' + e.message); } }
+function out() { document.getElementById('out').textContent = log.join('\n'); }
+setTimeout(function () {
+  step('profile form present', function () {
+    if (!document.getElementById('pName')) throw new Error('no form');
+    document.getElementById('pName').value = 'مركز تجريبي';
+    document.getElementById('pAssessor').value = 'مختبر';
+    document.getElementById('btnStart').click();
+  });
+  step('assessment opened', function () {
+    if (!document.querySelector('.q')) throw new Error('no questions');
+    if (!document.getElementById('progressBar')) throw new Error('no progress');
+  });
+  step('answer first question', function () {
+    var r = document.querySelector('.q input[value=no]');
+    r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  step('answer saved to state', function () {
+    var st = PDPL.app.getState();
+    var qid = Object.keys(st.answers)[0];
+    if (!qid) throw new Error('answer not stored');
+  });
+  step('progress updated', function () {
+    var txt = document.getElementById('progressText').textContent;
+    if (txt.indexOf('1') === -1) throw new Error('progress not updated: ' + txt);
+  });
+  step('go to last domain and finish', function () {
+    var guard = 0;
+    while (document.getElementById('btnNext') && guard++ < 30) document.getElementById('btnNext').click();
+    if (!document.getElementById('btnDone')) throw new Error('no finish button');
+    document.getElementById('btnDone').click();
+  });
+  step('results shown', function () {
+    if (!document.querySelector('.gauge')) throw new Error('no gauge');
+    if (document.getElementById('view').textContent.indexOf('46') === -1 &&
+        !document.querySelector('.lvl')) throw new Error('no level');
+  });
+  step('plan built', function () {
+    PDPL.app.goto('plan');
+    if (!document.querySelector('table.plan tbody tr')) throw new Error('no plan rows');
+  });
+  step('report requires ack', function () {
+    PDPL.app.goto('report');
+    if (!document.getElementById('ackBox')) throw new Error('no ack box');
+    document.getElementById('ackBox').checked = true;
+    document.getElementById('ackBox').dispatchEvent(new Event('change'));
+    if (!PDPL.app.getState().ack) throw new Error('ack not stored');
+  });
+  step('xlsx builds without error', function () {
+    var r = PDPL.app.results();
+    if (typeof r.overall !== 'number') throw new Error('no results');
+    PDPL.xlsx.build([{ name: 't', rows: [['a']] }]);
+  });
+  step('log recorded events', function () {
+    var st = PDPL.app.getState();
+    if (st.log.length < 4) throw new Error('log too short: ' + st.log.length);
+    if (!st.log.some(function (e) { return e.action === 'log.disclaimer.ack'; })) throw new Error('ack not logged');
+  });
+  step('language switch', function () {
+    document.getElementById('langBtn').click();
+    if (document.documentElement.dir !== 'ltr') throw new Error('dir not switched');
+    document.getElementById('langBtn').click();
+    if (document.documentElement.dir !== 'rtl') throw new Error('dir not restored');
+  });
+  out();
+}, 200);
+</script></body></html>

@@ -44,7 +44,7 @@ python3 -m http.server 8080
 
 ### الملفات الجاهزة على Drive
 
-https://drive.google.com/drive/folders/1jb4W1nkZel6pEjUD1lgSKTU8zVa5aV6w
+Packaged builds and binaries are available from the project owner.
 
 - `pdpl-shield-v2.0.0.zip` نسخة كاملة
 
@@ -90,6 +90,6 @@ Not tested:
 
 ### Files on Drive
 
-https://drive.google.com/drive/folders/1jb4W1nkZel6pEjUD1lgSKTU8zVa5aV6w
+Packaged builds and binaries are available from the project owner.
 
 - `pdpl-shield-v2.0.0.zip`: the full build
